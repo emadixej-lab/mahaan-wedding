@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تالار ماهان — محاسبه‌گر</title>
+<style>
+body{font-family: 'Tahoma', sans-serif; direction: rtl; background:#fbfbfa; color:#222; margin:0; padding:0}
+.container{max-width:900px;margin:28px auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+.header{background:linear-gradient(90deg,#d4a373,#cfa15a);color:#fff;padding:18px;border-radius:10px;text-align:center;font-size:22px;font-weight:700}
+.menu-card{border-radius:10px;border:1px solid #f0e0c8;padding:14px;margin:12px 0;background:linear-gradient(180deg,#fff,#fff)}
+.menu-title{color:#b66f3a;font-weight:800;font-size:18px;margin-bottom:8px}
+.small{color:#666;font-size:13px}
+.nav{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.btn{background:#cfa15a;color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
+.footer{margin-top:18px;text-align:center;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">تالار ماهان — محاسبه‌گر نهایی</div>
+  <div style="text-align:right">
+    <label class="small">انتخاب منو (قیمت هر نفر - ریال)</label><br>
+    <select id="menuSelect" style="padding:10px;border-radius:8px;border:1px solid #e8e2d8;width:100%">
+      <option value="12400000">منوی ۱ — ۱۲,۴۰۰,۰۰۰</option>
+      <option value="11400000">منوی ۲ — ۱۱,۴۰۰,۰۰۰</option>
+      <option value="9600000">منوی ۳ — ۹,۶۰۰,۰۰۰</option>
+      <option value="8000000">منوی ۴ — ۸,۰۰۰,۰۰۰</option>
+      <option value="5200000">منوی ۵ — ۵,۲۰۰,۰۰۰</option>
+      <option value="6400000">منوی ۶ — ۶,۴۰۰,۰۰۰</option>
+      <option value="6600000">منوی ۷ — ۶,۶۰۰,۰۰۰</option>
+      <option value="4900000">منوی ۸ — ۴,۹۰۰,۰۰۰</option>
+      <option value="4600000">منوی ۹ — ۴,۶۰۰,۰۰۰</option>
+      <option value="3950000">منوی ۱۰ — ۳,۹۵۰,۰۰۰</option>
+      <option value="3700000">منوی ۱۱ — ۳,۷۰۰,۰۰۰</option>
+      <option value="3750000">منوی ۱۲ — ۳,۷۵۰,۰۰۰</option>
+    </select>
+
+    <label class="small" style="margin-top:12px">تعداد مهمان</label><br>
+    <input id="guests" type="number" placeholder="مثلاً 100" style="padding:10px;border-radius:8px;border:1px solid #e8e2d8;width:100%">
+
+    <div style="margin-top:12px;text-align:right" class="small">گزینه‌ها (در صورت انتخاب)</div>
+    <label class="small"><input type="checkbox" id="optMusic" value="180000000"> موسیقی (۱۸۰,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optAghd" value="40000000"> سالن عقد (۴۰,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input class="small" type="checkbox" id="optGroup" value="35000000"> گروه موسیقی سنتی (۳۵,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optRed" value="8000000"> مشعل و فرش قرمز (۸,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optPiano" value="7000000"> پیانو (۷,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optIce" value="30000000"> مه سرد (۳۰,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optFireWarm" value="20000000"> آتش بازی گرم (۲۰,۰۰۰,۰۰۰)</label><br>
+    <label class="small"><input type="checkbox" id="optFireCold" value="30000000"> آتش بازی سرد (۳۰,۰۰۰,۰۰۰)</label><br>
+    <label class="small" style="margin-top:8px">آبمیوه طبیعی (مبلغ ثابت)</label><br>
+    <select id="juice" style="padding:10px;border-radius:8px;border:1px solid #e8e2d8;width:100%">
+      <option value="0">ندارد</option>
+      <option value="600000">دارد (+۶۰۰,۰۰۰)</option>
+    </select>
+
+    <div class="nav" style="margin-top:16px">
+      <a class="btn" href="page3.html">بازگشت — منوها</a>
+      <a class="btn" id="calcBtn" href="#" onclick="calculate();return false;">محاسبه و نمایش نتیجه</a>
+    </div>
+
+    <div id="result" class="result" style="display:none"></div>
+
+    <div class="footer">قیمت نهایی شامل: منوی پایه × مهمان + ۱۵٪ حق سرویس + گزینه‌ها + ورودی سالن (در صورت انتخاب) + ۹٪ مالیات</div>
+  </div>
+</div>
+
+<script>
+function calculate(){
+  const menuPrice = parseInt(document.getElementById('menuSelect').value);
+  const guests = parseInt(document.getElementById('guests').value) || 0;
+  let options = 0;
+  const ids = ['optMusic','optAghd','optGroup','optRed','optPiano','optIce','optFireWarm','optFireCold'];
+  ids.forEach(function(id){ var el = document.getElementById(id); if(el && el.checked) options += parseInt(el.value); });
+  const juice = parseInt(document.getElementById('juice').value) || 0;
+
+  const x = menuPrice * guests;
+  const y = Math.round(x + 0.15 * x);
+  const z = y + options + juice;
+  const finalPrice = Math.round(z + 0.09 * z);
+
+  const res = document.getElementById('result');
+  res.style.display = 'block';
+  res.innerHTML = '<div>قیمت نهایی مراسم: <strong>' + finalPrice.toLocaleString() + ' ریال</strong></div>' +
+                  '<div class="small" style="margin-top:8px">تالار ماهان برای شما عروس و داماد عزیز آرزوی زندگی سرشار از عشق و شادی دارد.</div>';
+
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
